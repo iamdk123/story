@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Special Story ❤️</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #000; 
+            color: white; 
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .fade-in { animation: fadeIn 1.5s ease-out forwards; }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .bg-gradient-custom { 
+            background: radial-gradient(circle at center, #2d0a15 0%, #000000 100%); 
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-custom min-h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- Lagu Latar (Ganti link MP3 di sini) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- STEP 1: THE GATE -->
+    <div id="step1" class="z-20 text-center px-8 w-full max-w-md fade-in">
+        <h1 class="font-serif text-3xl mb-10 italic leading-snug">Siapa nama panggilan kesayangan kamu?</h1>
+        <input type="text" id="passInput" 
+            class="bg-transparent border-b-2 border-rose-500 outline-none text-center text-2xl w-full mb-10 pb-2 text-rose-200" 
+            placeholder="Ketik di sini..." autocomplete="off">
+        <button onclick="checkPass()" 
+            class="px-10 py-3 bg-rose-600 rounded-full text-xs tracking-[0.2em] font-bold hover:bg-rose-700 active:scale-95 transition-all shadow-[0_0_20px_rgba(225,29,72,0.4)]">
+            MASUK
+        </button>
+    </div>
+
+    <!-- STEP 2: THE STORY -->
+    <div id="step2" class="hidden z-20 text-center px-10 max-w-lg w-full">
+        <p id="storyText" class="font-serif text-2xl italic leading-relaxed text-rose-50"></p>
+    </div>
+
+    <!-- STEP 3: THE QUESTION -->
+    <div id="step3" class="hidden z-20 text-center px-8 w-full max-w-sm">
+        <div class="mb-12">
+            <div class="w-20 h-20 bg-rose-600 rounded-full mx-auto mb-8 flex items-center justify-center shadow-[0_0_40px_rgba(225,29,72,0.6)] animate-bounce">
+                <span class="text-3xl">🌹</span>
+            </div>
+            <h2 class="font-serif text-4xl mb-6 italic">So...</h2>
+            <p class="text-gray-400 text-xs tracking-[0.3em] uppercase leading-widest">Will you be my girlfriend?</p>
+        </div>
+        
+        <div class="flex flex-col gap-4 relative h-40">
+            <button id="yesBtn" onclick="accepted()" 
+                class="w-full py-4 bg-white text-black font-bold rounded-2xl shadow-2xl active:scale-90 transition-all duration-300">
+                YES, I WILL ❤️
+            </button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" 
+                class="w-full py-4 bg-transparent border border-gray-800 text-gray-600 rounded-2xl text-sm transition-all">
+                I'm not sure...
+            </button>
+        </div>
+    </div>
+
+    <!-- FINAL STEP: THE REVEAL -->
+    <div id="finalStep" class="hidden z-30 text-center px-6 fade-in w-full max-w-md">
+        <div class="glass p-10 rounded-[40px] border border-rose-500/20 shadow-[0_0_60px_rgba(225,29,72,0.1)]">
+            <h1 class="font-serif text-5xl mb-6 italic text-rose-500">It's Official! ❤️</h1>
+            <div class="w-16 h-[1px] bg-rose-500/50 mx-auto mb-8"></div>
+            <p class="text-gray-200 text-lg mb-10 leading-relaxed">
+                Makasih ya udah mau jadi bagian dari duniaku.
+            </p>
+            <p class="font-serif text-2xl italic text-rose-300 animate-pulse tracking-wide">
+                "Sekarang, coba tatap mata aku..."
+            </p>
+        </div>
+    </div>
+
+    <!-- Background Decoration -->
+    <div class="absolute inset-0 pointer-events-none opacity-20">
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-rose-900 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-900 rounded-full blur-[120px]"></div>
+    </div>
+
+    <script>
+        // Memungkinkan user menekan ENTER di keyboard
+        document.getElementById('passInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPass();
+            }
+        });
+
+        const stories = [
+            "Sejak pertama kita berjumpa....",
+            "Aku sadar ada sesuatu yang berbeda.",
+            "Bukan cuma soal tawa kita,",
+            "Tapi gimana kamu bikin duniaku terasa lebih tenang.",
+            "Dan hari ini, aku mau jujur sama kamu..."
+        ];
+
+        function checkPass() {
+            const input = document.getElementById('passInput').value;
+            if(input.length >= 2) {
+                document.getElementById('bgMusic').play().catch(e => console.log("Music need interaction"));
+                document.getElementById('step1').classList.add('hidden');
+                startStory();
+            }
+        }
+
+        function startStory() {
+            const step2 = document.getElementById('step2');
+            const textEl = document.getElementById('storyText');
+            step2.classList.remove('hidden');
+            
+            let i = 0;
+            function showNext() {
+                if (i < stories.length) {
+                    textEl.style.opacity = 0;
+                    textEl.innerHTML = stories[i];
+                    textEl.classList.remove('fade-in');
+                    void textEl.offsetWidth; // Trigger reflow untuk reset animasi
+                    textEl.classList.add('fade-in');
+                    
+                    setTimeout(() => {
+                        i++;
+                        showNext();
+                    }, 3000); // Durasi per kalimat
+                } else {
+                    step2.classList.add('hidden');
+                    const s3 = document.getElementById('step3');
+                    s3.classList.remove('hidden');
+                    s3.classList.add('fade-in');
+                }
+            }
+            showNext();
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const padding = 100;
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - padding) + (padding/2);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - padding) + (padding/2);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.width = '140px';
+            btn.style.zIndex = '999';
+        }
+
+        function accepted() {
+            // Selebrasi Confetti
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                const particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Transisi ke Final Reveal
+            document.getElementById('step3').style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById('step3').classList.add('hidden');
+                const final = document.getElementById('finalStep');
+                final.classList.remove('hidden');
+                final.classList.add('fade-in');
+            }, 500);
+        }
+    </script>
+</body>
+</html>

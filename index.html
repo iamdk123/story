@@ -5,113 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Our Special Story ❤️</title>
     
-    <!-- Meta Tags buat Preview WA -->
-    <meta property="og:title" content="Ada pesan buat kamu... ❤️">
-    <meta property="og:description" content="Buka ini pas kamu ada waktu luang ya.">
-    <meta property="og:image" content="preview.jpg">
-
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background: #000; 
-            color: white; 
-            overflow: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #000; color: white; overflow: hidden; }
         .font-serif { font-family: 'Playfair Display', serif; }
-        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(10px); } 
-            to { opacity: 1; transform: translateY(0); } 
-        }
-        .bg-gradient-custom { 
-            background: radial-gradient(circle at center, #2d0a15 0%, #000000 100%); 
-        }
-        .glass {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-        }
+        .bg-gradient-custom { background: radial-gradient(circle at center, #2d0a15 0%, #000000 100%); }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); }
+        /* Animasi cuma buat teks cerita biar gak kaku */
+        .story-fade { animation: sFade 0.5s ease-in-out forwards; }
+        @keyframes sFade { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body class="bg-gradient-custom min-h-screen flex items-center justify-center overflow-hidden">
 
-    <!-- Lagu Latar -->
     <audio id="bgMusic" loop>
         <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- STEP 1: THE GATE -->
-    <div id="step1" class="z-20 text-center px-8 w-full max-w-md fade-in">
-        <h1 class="font-serif text-3xl mb-10 italic leading-snug">Siapa nama panggilan kesayangan kamu?</h1>
-        <input type="text" id="passInput" 
-            class="bg-transparent border-b-2 border-rose-500 outline-none text-center text-2xl w-full mb-10 pb-2 text-rose-200" 
-            placeholder="Ketik di sini..." autocomplete="off">
-        <button onclick="checkPass()" 
-            class="px-10 py-3 bg-rose-600 rounded-full text-xs tracking-[0.2em] font-bold hover:bg-rose-700 active:scale-95 transition-all shadow-[0_0_20px_rgba(225,29,72,0.4)]">
-            MASUK
-        </button>
+    <!-- STEP 1 -->
+    <div id="step1" class="z-20 text-center px-8 w-full max-w-md">
+        <h1 class="font-serif text-3xl mb-10 italic">Siapa nama panggilan kesayangan kamu?</h1>
+        <input type="text" id="passInput" class="bg-transparent border-b-2 border-rose-500 outline-none text-center text-2xl w-full mb-10 pb-2 text-rose-200" placeholder="Ketik di sini...">
+        <button onclick="checkPass()" class="px-10 py-3 bg-rose-600 rounded-full text-xs font-bold uppercase tracking-widest">MASUK</button>
     </div>
 
-    <!-- STEP 2: THE STORY -->
+    <!-- STEP 2 -->
     <div id="step2" class="hidden z-20 text-center px-10 max-w-lg w-full">
-        <p id="storyText" class="font-serif text-2xl italic leading-relaxed text-rose-50"></p>
+        <p id="storyText" class="font-serif text-2xl italic leading-relaxed text-rose-50 story-fade"></p>
     </div>
 
-    <!-- STEP 3: THE QUESTION -->
+    <!-- STEP 3 -->
     <div id="step3" class="hidden z-20 text-center px-8 w-full max-w-sm">
-        <div class="mb-12">
-            <div class="w-20 h-20 bg-rose-600 rounded-full mx-auto mb-8 flex items-center justify-center shadow-[0_0_40px_rgba(225,29,72,0.6)] animate-bounce">
-                <span class="text-3xl">🌹</span>
-            </div>
-            <h2 class="font-serif text-4xl mb-6 italic">Jadi...</h2>
-            <p class="text-gray-400 text-xs tracking-[0.3em] uppercase leading-widest mb-2">Aku mau nanya sesuatu</p>
-            <h1 class="text-2xl font-semibold text-rose-100 italic">Maukah kamu jadi pacarku?</h1>
+        <div class="w-20 h-20 bg-rose-600 rounded-full mx-auto mb-8 flex items-center justify-center animate-bounce shadow-lg">
+            <span class="text-3xl">🌹</span>
         </div>
-        
-        <div class="flex flex-col gap-4 relative h-40">
-            <button id="yesBtn" onclick="accepted()" 
-                class="w-full py-4 bg-white text-black font-bold rounded-2xl shadow-2xl active:scale-95 transition-all duration-100">
-                MAU ❤️
-            </button>
-            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" 
-                class="w-full py-4 bg-transparent border border-gray-800 text-gray-600 rounded-2xl text-sm transition-all">
-                Enggak dulu deh...
-            </button>
+        <h2 class="font-serif text-4xl mb-6 italic">So...</h2>
+        <p class="text-gray-400 text-xs tracking-widest mb-2 uppercase">Will you be my girlfriend?</p>
+        <div class="flex flex-col gap-4 mt-8">
+            <button onclick="accepted()" class="w-full py-4 bg-white text-black font-bold rounded-2xl active:scale-90">MAU ❤️</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" class="w-full py-4 border border-gray-800 text-gray-600 rounded-2xl text-sm">Enggak dulu deh...</button>
         </div>
     </div>
 
-    <!-- FINAL STEP: THE REVEAL -->
+    <!-- FINAL STEP -->
     <div id="finalStep" class="hidden z-30 text-center px-6 w-full max-w-md">
-        <div class="glass p-10 rounded-[40px] border border-rose-500/20 shadow-[0_0_60px_rgba(225,29,72,0.1)] fade-in">
+        <div class="glass p-10 rounded-[40px] border border-rose-500/20">
             <h1 class="font-serif text-5xl mb-6 italic text-rose-500 font-bold">Resmi! ❤️</h1>
-            <div class="w-16 h-[1px] bg-rose-500/50 mx-auto mb-8"></div>
-            <p class="text-gray-200 text-lg mb-10 leading-relaxed">
-                Makasih ya udah mau jadi bagian dari duniaku.
-            </p>
-            <p class="font-serif text-2xl italic text-rose-300 animate-pulse tracking-wide">
-                "Sekarang, coba tatap mata aku..."
-            </p>
+            <p class="text-gray-200 text-lg mb-10">Makasih ya udah mau jadi bagian dari duniaku.</p>
+            <p class="font-serif text-2xl italic text-rose-300 animate-pulse">"Sekarang, coba tatap mata aku..."</p>
         </div>
-    </div>
-
-    <!-- Background Elements -->
-    <div class="absolute inset-0 pointer-events-none opacity-20">
-        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-rose-900 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-900 rounded-full blur-[120px]"></div>
     </div>
 
     <script>
-        document.getElementById('passInput').addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') { checkPass(); }
-        });
+        // Pakai variabel biar akses DOM lebih kenceng
+        const s1 = document.getElementById('step1');
+        const s2 = document.getElementById('step2');
+        const s3 = document.getElementById('step3');
+        const final = document.getElementById('finalStep');
+        const music = document.getElementById('bgMusic');
 
         const stories = [
             "Sejak pertama kita berjumpa....",
@@ -122,36 +76,25 @@
         ];
 
         function checkPass() {
-            const input = document.getElementById('passInput').value;
-            if(input.length >= 2) {
-                document.getElementById('bgMusic').play().catch(e => console.log("Audio play deferred"));
-                document.getElementById('step1').classList.add('hidden');
+            if(document.getElementById('passInput').value.length >= 2) {
+                music.play().catch(() => {});
+                s1.style.display = 'none'; // Pakai display none langsung, bukan class hidden tailwind biar bypass render engine
                 startStory();
             }
         }
 
         function startStory() {
-            const step2 = document.getElementById('step2');
+            s2.style.display = 'block';
             const textEl = document.getElementById('storyText');
-            step2.classList.remove('hidden');
-            
             let i = 0;
+            
             function showNext() {
                 if (i < stories.length) {
-                    textEl.style.opacity = 0;
                     textEl.innerHTML = stories[i];
-                    textEl.classList.remove('fade-in');
-                    void textEl.offsetWidth; 
-                    textEl.classList.add('fade-in');
-                    
-                    setTimeout(() => {
-                        i++;
-                        showNext();
-                    }, 2500); // Dipercepat dikit biar gak bosen
+                    setTimeout(() => { i++; showNext(); }, 2200);
                 } else {
-                    step2.classList.add('hidden');
-                    const s3 = document.getElementById('step3');
-                    s3.classList.remove('hidden');
+                    s2.style.display = 'none';
+                    s3.style.display = 'block';
                 }
             }
             showNext();
@@ -159,28 +102,22 @@
 
         function moveButton() {
             const btn = document.getElementById('noBtn');
-            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 100) + 50;
-            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 100) + 50;
             btn.style.position = 'fixed';
-            btn.style.left = x + 'px';
-            btn.style.top = y + 'px';
-            btn.style.width = '140px';
-            btn.style.zIndex = '999';
+            btn.style.left = Math.random() * (window.innerWidth - 150) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
         }
 
         function accepted() {
-            // 1. Confetti INSTAN
+            // EKSEKUSI PARALEL (Langsung ganti tanpa nunggu)
+            s3.style.display = 'none';
+            final.style.display = 'block';
+            
             confetti({
                 particleCount: 150,
                 spread: 70,
                 origin: { y: 0.6 },
-                colors: ['#fb7185', '#ffffff', '#fda4af'],
                 zIndex: 999
             });
-
-            // 2. Ganti tampilan INSTAN (Tanpa setTimeout dan Tanpa Transisi Opacity yang lama)
-            document.getElementById('step3').classList.add('hidden');
-            document.getElementById('finalStep').classList.remove('hidden');
         }
     </script>
 </body>

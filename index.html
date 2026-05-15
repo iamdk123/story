@@ -26,9 +26,9 @@
             -webkit-tap-highlight-color: transparent;
         }
         .font-serif { font-family: 'Playfair Display', serif; }
-        .fade-in { animation: fadeIn 1.5s ease-out forwards; }
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
         @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(20px); } 
+            from { opacity: 0; transform: translateY(10px); } 
             to { opacity: 1; transform: translateY(0); } 
         }
         .bg-gradient-custom { 
@@ -70,14 +70,15 @@
         <div class="mb-12">
             <div class="w-20 h-20 bg-rose-600 rounded-full mx-auto mb-8 flex items-center justify-center shadow-[0_0_40px_rgba(225,29,72,0.6)] animate-bounce">
                 <span class="text-3xl">🌹</span>
-         </div>
-            <h2 class="font-serif text-4xl mb-6 italic">So...</h2>
-            <p class="text-gray-400 text-xs tracking-[0.3em] uppercase leading-widest">Will you be my girlfriend?</p>
+            </div>
+            <h2 class="font-serif text-4xl mb-6 italic">Jadi...</h2>
+            <p class="text-gray-400 text-xs tracking-[0.3em] uppercase leading-widest mb-2">Aku mau nanya sesuatu</p>
+            <h1 class="text-2xl font-semibold text-rose-100 italic">Maukah kamu jadi pacarku?</h1>
         </div>
         
         <div class="flex flex-col gap-4 relative h-40">
             <button id="yesBtn" onclick="accepted()" 
-                class="w-full py-4 bg-white text-black font-bold rounded-2xl shadow-2xl active:scale-90 transition-all duration-300">
+                class="w-full py-4 bg-white text-black font-bold rounded-2xl shadow-2xl active:scale-95 transition-all duration-100">
                 MAU ❤️
             </button>
             <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" 
@@ -89,7 +90,7 @@
 
     <!-- FINAL STEP: THE REVEAL -->
     <div id="finalStep" class="hidden z-30 text-center px-6 w-full max-w-md">
-        <div class="glass p-10 rounded-[40px] border border-rose-500/20 shadow-[0_0_60px_rgba(225,29,72,0.1)]">
+        <div class="glass p-10 rounded-[40px] border border-rose-500/20 shadow-[0_0_60px_rgba(225,29,72,0.1)] fade-in">
             <h1 class="font-serif text-5xl mb-6 italic text-rose-500 font-bold">Resmi! ❤️</h1>
             <div class="w-16 h-[1px] bg-rose-500/50 mx-auto mb-8"></div>
             <p class="text-gray-200 text-lg mb-10 leading-relaxed">
@@ -146,12 +147,11 @@
                     setTimeout(() => {
                         i++;
                         showNext();
-                    }, 3000); 
+                    }, 2500); // Dipercepat dikit biar gak bosen
                 } else {
                     step2.classList.add('hidden');
                     const s3 = document.getElementById('step3');
                     s3.classList.remove('hidden');
-                    s3.classList.add('fade-in');
                 }
             }
             showNext();
@@ -169,6 +169,7 @@
         }
 
         function accepted() {
+            // 1. Confetti INSTAN
             confetti({
                 particleCount: 150,
                 spread: 70,
@@ -177,21 +178,9 @@
                 zIndex: 999
             });
 
-            const currentStep = document.getElementById('step3');
-            const finalStep = document.getElementById('finalStep');
-
-            // Transisi sat-set
-            currentStep.style.transition = "opacity 0.2s ease-out";
-            currentStep.style.opacity = "0";
-
-            setTimeout(() => {
-                currentStep.classList.add('hidden');
-                finalStep.classList.remove('hidden');
-                finalStep.style.opacity = "0";
-                void finalStep.offsetWidth;
-                finalStep.style.transition = "opacity 0.8s ease-in";
-                finalStep.style.opacity = "1";
-            }, 200);
+            // 2. Ganti tampilan INSTAN (Tanpa setTimeout dan Tanpa Transisi Opacity yang lama)
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('finalStep').classList.remove('hidden');
         }
     </script>
 </body>
